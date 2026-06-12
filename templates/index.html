@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ResearchMind</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <span class="wordmark">Research<em>Mind</em></span>
+      <p class="tagline">Multi-agent research pipeline · LangGraph + LangChain</p>
+    </div>
+  </header>
+
+  <main class="layout">
+
+    <!-- ── Query panel ────────────────────────────────────── -->
+    <section class="panel panel--query">
+      <label class="field-label" for="query-input">Research question</label>
+      <textarea
+        id="query-input"
+        class="query-textarea"
+        rows="3"
+        placeholder="e.g. How does transformer attention mechanism work and what are its limitations?"
+        autofocus
+      ></textarea>
+
+      <div class="controls-row">
+        <div class="model-select-wrap">
+          <label class="field-label" for="model-select">Model</label>
+          <select id="model-select" class="model-select">
+            {% for model_id, label in models.items() %}
+            <option value="{{ model_id }}">{{ label }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <button id="run-btn" class="run-btn">
+          <span class="btn-label">Run research</span>
+          <span class="btn-spinner" hidden>···</span>
+        </button>
+      </div>
+
+      <div id="error-banner" class="error-banner" hidden></div>
+    </section>
+
+    <!-- ── Agent trace ─────────────────────────────────────── -->
+    <section class="panel panel--trace" id="trace-panel" hidden>
+      <h2 class="panel-heading">Agent trace</h2>
+      <ol class="trace-list" id="trace-list"></ol>
+    </section>
+
+    <!-- ── Sub-queries ────────────────────────────────────── -->
+    <section class="panel panel--subqueries" id="subq-panel" hidden>
+      <h2 class="panel-heading">Planner decomposition</h2>
+      <ul class="subq-list" id="subq-list"></ul>
+    </section>
+
+    <!-- ── Report ─────────────────────────────────────────── -->
+    <section class="panel panel--report" id="report-panel" hidden>
+      <div class="report-header">
+        <h2 class="panel-heading" id="report-title">Report</h2>
+        <div class="report-meta">
+          <span class="badge" id="model-badge"></span>
+          <button id="export-btn" class="export-btn">Download JSON</button>
+        </div>
+      </div>
+
+      <p class="executive-summary" id="exec-summary"></p>
+
+      <div id="report-sections"></div>
+
+      <div class="takeaways-block" id="takeaways-block">
+        <h3 class="block-heading">Key takeaways</h3>
+        <ul id="takeaways-list"></ul>
+      </div>
+
+      <p class="limitations" id="limitations-text"></p>
+
+      <div class="critique-block" id="critique-block" hidden>
+        <h3 class="block-heading">Critic note</h3>
+        <p id="critique-text"></p>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>

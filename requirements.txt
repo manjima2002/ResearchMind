@@ -1,0 +1,8 @@
+flask>=3.0,<4.0
+langchain>=0.2,<0.3
+langchain-groq>=0.1,<0.2
+langchain-community>=0.2,<0.3
+langgraph>=0.1,<0.2
+pydantic>=2.0,<3.0
+wikipedia>=1.4,<2.0
+python-dotenv>=1.0,<2.0
